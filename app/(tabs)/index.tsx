@@ -1,9 +1,27 @@
-import { useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
-import { KeyboardExtender } from "react-native-keyboard-controller";
+import { useEffect, useState } from "react";
+import { Button, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  KeyboardExtender,
+  useKeyboardState,
+} from "react-native-keyboard-controller";
 
 export default function HomeScreen() {
   const [text, setText] = useState("");
+  const [showExtender, setShowExtender] = useState(false);
+  const keyboardHeight = useKeyboardState((state) => state.height);
+
+  // this works well
+  console.log(keyboardHeight);
+
+  useEffect(() => {
+    if (text.length > 0 && !showExtender) {
+      setShowExtender(true);
+    }
+  }, [text, showExtender]);
+
+  // it will be true when the text is not empty
+  console.log(showExtender);
+
   return (
     <>
       <View
@@ -35,7 +53,7 @@ export default function HomeScreen() {
           }}
         />
       </View>
-      <KeyboardExtender enabled={true}>
+      <KeyboardExtender enabled={showExtender}>
         <View
           style={{
             justifyContent: "center",
@@ -45,7 +63,12 @@ export default function HomeScreen() {
             backgroundColor: "black",
           }}
         >
-          <Text>this is keyboard</Text>
+          <Button
+            title="show keyboard"
+            onPress={() => {
+              console.log("show keyboard");
+            }}
+          />
         </View>
       </KeyboardExtender>
     </>
