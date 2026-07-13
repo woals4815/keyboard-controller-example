@@ -1,74 +1,33 @@
-import { useEffect, useState } from "react";
-import { Button, StyleSheet, Text, TextInput, View } from "react-native";
-import {
-  KeyboardExtender,
-  useKeyboardState,
-} from "react-native-keyboard-controller";
+import { useState } from "react";
+import { StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardExtender } from "react-native-keyboard-controller";
 
 export default function HomeScreen() {
   const [text, setText] = useState("");
-  const [showExtender, setShowExtender] = useState(false);
-  const keyboardHeight = useKeyboardState((state) => state.height);
-
-  // this works well
-  console.log(keyboardHeight);
-
-  useEffect(() => {
-    if (text.length > 0 && !showExtender) {
-      setShowExtender(true);
-    }
-  }, [text, showExtender]);
-
-  // it will be true when the text is not empty
-  console.log(showExtender);
+  const enabled = text.length > 0;
 
   return (
     <>
-      <View
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <Text
-          style={{
-            fontSize: 20,
-            fontWeight: "bold",
-            color: "black",
-          }}
-        >
-          this is title
+      <View style={styles.screen}>
+        <Text style={styles.title}>KeyboardExtender reproduction</Text>
+        <Text style={styles.instructions}>
+          Focus the input and type one character. This changes enabled from
+          false to true while the keyboard is open.
         </Text>
         <TextInput
+          accessibilityLabel="Reproduction input"
+          autoCapitalize="none"
           onChangeText={setText}
-          style={{
-            borderWidth: 1,
-            borderColor: "black",
-            width: "100%",
-            height: 40,
-            padding: 10,
-            borderRadius: 10,
-            marginTop: 20,
-          }}
+          placeholder="Type to enable the extender"
+          style={styles.input}
+          value={text}
         />
+        <Text style={styles.status}>enabled: {String(enabled)}</Text>
       </View>
-      <KeyboardExtender enabled={showExtender}>
-        <View
-          style={{
-            justifyContent: "center",
-            alignItems: "center",
-            height: 44,
-            width: "100%",
-            backgroundColor: "black",
-          }}
-        >
-          <Button
-            title="show keyboard"
-            onPress={() => {
-              console.log("show keyboard");
-            }}
-          />
+
+      <KeyboardExtender enabled={enabled}>
+        <View style={styles.extender}>
+          <Text style={styles.extenderText}>Extender content</Text>
         </View>
       </KeyboardExtender>
     </>
@@ -76,20 +35,44 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: "row",
+  screen: {
+    flex: 1,
+    justifyContent: "center",
+    paddingHorizontal: 24,
+  },
+  title: {
+    color: "#111827",
+    fontSize: 22,
+    fontWeight: "600",
+  },
+  instructions: {
+    color: "#4b5563",
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: 12,
+  },
+  input: {
+    borderColor: "#9ca3af",
+    borderRadius: 6,
+    borderWidth: 1,
+    color: "#111827",
+    height: 44,
+    marginTop: 20,
+    paddingHorizontal: 12,
+  },
+  status: {
+    color: "#4b5563",
+    marginTop: 10,
+  },
+  extender: {
     alignItems: "center",
-    gap: 8,
+    backgroundColor: "#111827",
+    height: 44,
+    justifyContent: "center",
+    width: "100%",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: "absolute",
+  extenderText: {
+    color: "#ffffff",
+    fontWeight: "600",
   },
 });
